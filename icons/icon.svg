@@ -1,0 +1,25 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#a855f7;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="15" />
+      <feOffset dx="0" dy="10" result="offsetblur" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="url(#grad)" />
+  <g filter="url(#shadow)">
+    <path d="M160 350C160 320 185 300 220 300H290C325 300 350 275 350 240V220C350 185 325 160 290 160H220C185 160 160 185 160 220V230" stroke="white" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M350 160C350 190 325 210 290 210H222C187 210 162 235 162 270V290C162 325 187 350 222 350H292C327 350 352 325 352 290V280" stroke="white" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="256" cy="256" r="40" fill="white" fill-opacity="0.2" />
+  </g>
+</svg>

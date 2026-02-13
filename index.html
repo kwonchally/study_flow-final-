@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SchoolFlow - AI 스터디 플래너</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SchoolFlow">
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+</head>
+
+<body>
+    <!-- Background Elements -->
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo-area" onclick="App.render('dashboard')" style="cursor: pointer;">
+                <div class="logo-icon">S</div>
+                <div class="logo-text">SchoolFlow</div>
+            </div>
+
+            <div class="nav-group">
+                <div class="nav-group-title">학습관리</div>
+                <ul class="nav-links">
+                    <li class="nav-item active" data-view="dashboard">
+                        <span class="material-symbols-rounded">dashboard</span>
+                        <span>대시보드</span>
+                    </li>
+                    <li class="nav-item" data-view="study-schedule">
+                        <span class="material-symbols-rounded">edit_note</span>
+                        <span>학습 일정</span>
+                    </li>
+                    <li class="nav-item" data-view="assessment">
+                        <span class="material-symbols-rounded">school</span>
+                        <span>과정형 평가</span>
+                    </li>
+                    <li class="nav-item" data-view="exam-scheduler">
+                        <span class="material-symbols-rounded">event_note</span>
+                        <span>지필고사</span>
+                    </li>
+                    <li class="nav-item" data-view="self-study">
+                        <span class="material-symbols-rounded">timer</span>
+                        <span>자기주도학습</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-group" style="margin-top: 20px;">
+                <div class="nav-group-title">학교생활</div>
+                <ul class="nav-links">
+                    <li class="nav-item" data-view="timetable">
+                        <span class="material-symbols-rounded">schedule</span>
+                        <span>시간표</span>
+                    </li>
+                    <li class="nav-item" data-view="meals">
+                        <span class="material-symbols-rounded">restaurant</span>
+                        <span>급식 정보</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="nav-group" style="margin-top: auto;">
+                <ul class="nav-links">
+                    <li class="nav-item" data-view="ai-assistant">
+                        <span class="material-symbols-rounded">smart_toy</span>
+                        <span>AI 어시스턴트</span>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="page-title">
+                    <h1 id="view-title">대시보드</h1>
+                </div>
+
+                <div class="user-profile" id="user-profile-trigger" onclick="SchoolLife.renderSettings()">
+                    <div id="school-info-summary" style="text-align: right; margin-right: 10px;">
+                        <div style="font-size: 0.85rem; font-weight: 600; color: var(--primary-color);"
+                            id="top-school-name">학교 미설정</div>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);" id="top-class-info">정보를 입력하세요</div>
+                    </div>
+                    <div class="avatar">K</div>
+                    <span class="material-symbols-rounded">settings</span>
+                </div>
+            </header>
+
+            <div id="view-container" class="view-container">
+                <!-- Content will be injected here by app.js -->
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/store.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/components/planner.js"></script>
+    <script src="js/components/assessment.js"></script>
+    <script src="js/components/exam.js"></script>
+    <script src="js/components/timer.js"></script>
+    <script src="js/components/school-life.js"></script>
+    <script src="js/components/ai-assistant.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
